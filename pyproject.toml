@@ -1,6 +1,30 @@
 [build-system]
-requires = [
-    "setuptools>=42",
-    "wheel"
-]
+requires = ["setuptools>=66.1", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyxtend"
+dynamic = ["version", "optional-dependencies"]
+description = "Some functions for Python"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{name = "Julius", email = "julius.simonelli@gmail.com"}]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/jss367/pyxtend"
+"Bug Tracker" = "https://github.com/jss367/pyxtend/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.dynamic]
+version = {attr = "pyxtend._version.__version__"}
+
+[tool.setuptools.dynamic.optional-dependencies]
+test = {file = ["requirements-test.txt"]}
